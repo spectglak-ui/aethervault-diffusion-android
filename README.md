@@ -1,5 +1,7 @@
 # AetherVault Diffusion for Android
 
+<img width="6912" height="1631" alt="Design sans titre (2)" src="https://github.com/user-attachments/assets/c1cee8f7-c600-4f44-8e2b-ec26f45df870" />
+
 **AetherVault Diffusion for Android** est l’application compagnon mobile de [AetherVault Media](https://github.com/spectglak-ui/aethervault-media), le centre multimédia disponible sur **Windows, Linux et macOS**.
 
 Elle permet d’accéder depuis un appareil Android à la fonction **Diffusion** d’AetherVault Media, sans avoir à utiliser le navigateur mobile classique. Il suffit de scanner le QR code affiché par le logiciel ou de saisir manuellement l’adresse de diffusion : l’application ouvre alors le flux dans une interface pensée pour une utilisation sur Android.
