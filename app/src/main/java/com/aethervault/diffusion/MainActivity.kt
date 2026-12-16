@@ -33,6 +33,7 @@ import com.journeyapps.barcodescanner.ScanOptions
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    private lateinit var logoWebView: WebView
     private lateinit var setupPanel: ScrollView
     private lateinit var urlInput: EditText
     private lateinit var videoContainer: FrameLayout
@@ -77,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         webView = findViewById(R.id.webView)
+        logoWebView = findViewById(R.id.logoAnimation)
         setupPanel = findViewById(R.id.setupPanel)
         urlInput = findViewById(R.id.urlInput)
         videoContainer = findViewById(R.id.videoContainer)
@@ -88,6 +90,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupWebView()
+        setupLogoAnimation()
 
         urlInput.setText(prefs.getString("url", ""))
         urlInput.setOnEditorActionListener { _, actionId, _ ->
@@ -119,6 +122,27 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         })
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun setupLogoAnimation() {
+        logoWebView.setBackgroundColor(Color.TRANSPARENT)
+        logoWebView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        logoWebView.isVerticalScrollBarEnabled = false
+        logoWebView.isHorizontalScrollBarEnabled = false
+        logoWebView.overScrollMode = View.OVER_SCROLL_NEVER
+        logoWebView.isFocusable = false
+        logoWebView.isFocusableInTouchMode = false
+
+        logoWebView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = true
+            allowContentAccess = false
+            loadsImagesAutomatically = true
+        }
+        logoWebView.webViewClient = WebViewClient()
+        logoWebView.loadUrl("file:///android_asset/aether-logo.html")
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -180,6 +204,7 @@ class MainActivity : AppCompatActivity() {
 
     // Plein écran immersif : aucune barre, aucune bordure (un balayage depuis le bord les affiche brièvement).
     private fun showWeb() {
+        logoWebView.onPause()
         setupPanel.visibility = View.GONE
         webView.visibility = View.VISIBLE
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -191,6 +216,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSetup() {
+        logoWebView.onResume()
         webView.loadUrl("about:blank")
         webView.visibility = View.GONE
         setupPanel.visibility = View.VISIBLE
@@ -206,7 +232,21 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        logoWebView.onPause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::setupPanel.isInitialized && setupPanel.visibility == View.VISIBLE) {
+            logoWebView.onResume()
+        }
+    }
+
     override fun onDestroy() {
+        logoWebView.stopLoading()
+        logoWebView.destroy()
         webView.destroy()
         super.onDestroy()
     }
