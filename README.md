@@ -1,6 +1,6 @@
 # AetherVault Diffusion for Android
 
-<img width="6912" height="1631" alt="Design sans titre (2)" src="https://github.com/user-attachments/assets/c1cee8f7-c600-4f44-8e2b-ec26f45df870" />
+<img width="6912" height="1659" alt="vault" src="https://github.com/user-attachments/assets/31ea52f6-2001-446c-8865-43c08cf5dac8" />
 
 **AetherVault Diffusion for Android** est l’application compagnon mobile de [AetherVault Media](https://github.com/spectglak-ui/aethervault-media), le centre multimédia disponible sur **Windows, Linux et macOS**.
 
